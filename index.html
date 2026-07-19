@@ -106,7 +106,7 @@ section{ padding-block:46px; }
 .motto-note{ margin-top:14px; color:var(--text-soft); font-size:13.5px; text-align:center; }
 
 /* ---- さいごにひとこと ---- */
-.hitokoto-box{ display:flex; align-items:center; gap:18px; background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:var(--radius); padding:26px 30px; }
+.hitokoto-box{ position:relative; overflow:hidden; display:flex; align-items:center; gap:18px; background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:var(--radius); padding:26px 30px; }
 .hitokoto-icon{ flex:0 0 auto; width:46px; height:46px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; }
 .hitokoto-icon .ico{ width:22px; height:22px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .hitokoto-text{ font-size:15px; font-weight:600; line-height:1.9; color:var(--ink); }
@@ -152,6 +152,28 @@ footer{ background:var(--bg); text-align:center; color:var(--text-soft); font-si
 /* SNSリンク：ホバー */
 .sns{ transition:transform .25s ease, background .25s ease; }
 .sns:hover{ transform:translateY(-2px); background:var(--accent-soft); }
+
+/* 座右の銘：ホバーでキラッと光が左→右へ抜ける */
+.motto-box::after{
+  content:""; position:absolute; top:0; left:-70%; width:55%; height:100%;
+  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,.85) 50%, transparent 100%);
+  transform:skewX(-18deg); pointer-events:none; opacity:0;
+}
+.motto-box:hover::after{ animation:shine .95s ease; }
+@keyframes shine{ 0%{ left:-70%; opacity:0; } 12%{ opacity:1; } 100%{ left:130%; opacity:0; } }
+
+/* さいごにひとこと：ホバーで小さいハートが下から上へ */
+.hitokoto-icon,.hitokoto-text{ position:relative; z-index:1; }
+.fhearts{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.fhearts span{ position:absolute; bottom:-16px; color:var(--accent); opacity:0; }
+.hitokoto-box:hover .fhearts span{ animation:floatHeart 2.2s ease-in infinite; }
+@keyframes floatHeart{ 0%{ transform:translateY(0) scale(.5); opacity:0; } 15%{ opacity:.9; } 75%{ opacity:.75; } 100%{ transform:translateY(-130px) scale(1.05); opacity:0; } }
+.fhearts span:nth-child(1){ left:10%; font-size:14px; animation-delay:0s; }
+.fhearts span:nth-child(2){ left:28%; font-size:11px; animation-delay:.5s; }
+.fhearts span:nth-child(3){ left:48%; font-size:17px; animation-delay:.95s; }
+.fhearts span:nth-child(4){ left:68%; font-size:12px; animation-delay:.3s; }
+.fhearts span:nth-child(5){ left:84%; font-size:13px; animation-delay:1.35s; }
+.fhearts span:nth-child(6){ left:60%; font-size:10px; animation-delay:1.7s; }
 
 /* 動きが苦手な人向け：OSの設定を尊重して止める */
 @media (prefers-reduced-motion:reduce){
@@ -290,6 +312,7 @@ footer{ background:var(--bg); text-align:center; color:var(--text-soft); font-si
   <section class="pad reveal">
     <div class="sec-head"><h2>さいごに、ひとこと</h2></div>
     <div class="hitokoto-box">
+      <div class="fhearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
       <div class="hitokoto-icon"><svg class="ico"><use href="#ico-heart"/></svg></div>
       <p class="hitokoto-text">最近は、ろじんさんに推してもらえるようにビジュ磨き中です。本気です。Levela大好きです！！</p>
     </div>
