@@ -98,7 +98,7 @@ section{ padding-block:46px; }
 /* ---- 大事にしている言葉 ---- */
 .motto-box{ position:relative; background:linear-gradient(160deg,#fef7ea 0%,var(--accent-soft) 100%); border:1px solid var(--accent-line); border-radius:var(--radius); padding:46px 40px; overflow:hidden; }
 .motto-box::before{ content:"\201C"; position:absolute; top:2px; left:26px; font-family:Georgia,"Times New Roman",serif; font-size:120px; line-height:1; color:var(--accent); opacity:.3; pointer-events:none; }
-.motto-inner{ position:relative; text-align:center; }
+.motto-inner{ position:relative; z-index:2; text-align:center; }
 .motto-text{ font-size:clamp(20px,3.6vw,26px); font-weight:800; color:var(--ink); line-height:1.55; letter-spacing:.05em; }
 .motto-deco{ display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; }
 .motto-deco::before,.motto-deco::after{ content:""; width:26px; height:2px; background:var(--accent); border-radius:2px; }
@@ -153,19 +153,34 @@ footer{ background:var(--bg); text-align:center; color:var(--text-soft); font-si
 .sns{ transition:transform .25s ease, background .25s ease; }
 .sns:hover{ transform:translateY(-2px); background:var(--accent-soft); }
 
-/* 座右の銘：ホバーでキラッと光が左→右へ抜ける */
-.motto-box::after{
-  content:""; position:absolute; top:0; left:-70%; width:55%; height:100%;
-  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,.85) 50%, transparent 100%);
-  transform:skewX(-18deg); pointer-events:none; opacity:0;
+/* 座右の銘：ホバーで星型のキラキラが左→右へ散る */
+.sparkles{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+.sparkles i{
+  position:absolute; display:block; background:#fff;
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  filter:drop-shadow(0 0 4px rgba(255,224,150,.95));
+  opacity:0; transform:scale(0);
 }
-.motto-box:hover::after{ animation:shine .95s ease; }
-@keyframes shine{ 0%{ left:-70%; opacity:0; } 12%{ opacity:1; } 100%{ left:130%; opacity:0; } }
+.motto-box:hover .sparkles i{ animation:twinkle 1.5s ease-in-out infinite; }
+@keyframes twinkle{
+  0%,100%{ opacity:0; transform:scale(0) rotate(0deg); }
+  35%{ opacity:1; transform:scale(1) rotate(15deg); }
+  60%{ opacity:.35; transform:scale(.6) rotate(22deg); }
+}
+.sparkles i:nth-child(1){ top:34%; left:5%;  width:20px; height:20px; animation-delay:0s; }
+.sparkles i:nth-child(2){ top:62%; left:15%; width:11px; height:11px; animation-delay:.11s; }
+.sparkles i:nth-child(3){ top:20%; left:26%; width:15px; height:15px; animation-delay:.22s; }
+.sparkles i:nth-child(4){ top:68%; left:38%; width:9px;  height:9px;  animation-delay:.33s; }
+.sparkles i:nth-child(5){ top:28%; left:50%; width:23px; height:23px; animation-delay:.44s; }
+.sparkles i:nth-child(6){ top:64%; left:61%; width:12px; height:12px; animation-delay:.55s; }
+.sparkles i:nth-child(7){ top:22%; left:73%; width:16px; height:16px; animation-delay:.66s; }
+.sparkles i:nth-child(8){ top:58%; left:84%; width:10px; height:10px; animation-delay:.77s; }
+.sparkles i:nth-child(9){ top:40%; left:93%; width:15px; height:15px; animation-delay:.88s; }
 
 /* さいごにひとこと：ホバーで小さいハートが下から上へ */
 .hitokoto-icon,.hitokoto-text{ position:relative; z-index:1; }
 .fhearts{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-.fhearts span{ position:absolute; bottom:-16px; color:var(--accent); opacity:0; }
+.fhearts span{ position:absolute; bottom:-16px; color:#ff3b5c; opacity:0; }
 .hitokoto-box:hover .fhearts span{ animation:floatHeart 2.2s ease-in infinite; }
 @keyframes floatHeart{ 0%{ transform:translateY(0) scale(.5); opacity:0; } 15%{ opacity:.9; } 75%{ opacity:.75; } 100%{ transform:translateY(-130px) scale(1.05); opacity:0; } }
 .fhearts span:nth-child(1){ left:10%; font-size:14px; animation-delay:0s; }
@@ -301,6 +316,7 @@ footer{ background:var(--bg); text-align:center; color:var(--text-soft); font-si
   <section class="pad reveal">
     <div class="sec-head"><h2>大事にしている言葉</h2></div>
     <div class="motto-box">
+      <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="motto-inner">
         <p class="motto-text">信じた道を進む</p>
         <div class="motto-deco"><span></span></div>
